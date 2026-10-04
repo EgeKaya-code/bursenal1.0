@@ -33,8 +33,7 @@
 
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%;overflow-x:hidden;background:var(--bg);color:var(--text);font-family:'Noto Sans',sans-serif;font-size:14px;line-height:1.6}
-
-/* SEKME BUTONLARI */
+  
 .nav-tabs {
   position: absolute; left: 50%; transform: translateX(-50%);
   display: flex; gap: 30px;
@@ -191,7 +190,6 @@ nav{
 .tt-row{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:10px;margin-bottom:2px}
 .tt-row span:last-child{color:var(--text);font-family:'Space Mono',monospace}
 
-/* YENİ PANELLER İÇİN CSS */
 .overlay-panel {
   position: absolute; top: 20px; left: 20px;
   background: rgba(7,17,30,0.85); border: 1px solid var(--borderB);
@@ -348,7 +346,6 @@ nav{
 </div>
 
 <script>
-// ── SEKME GEÇİŞ MANTIĞI ──
 function switchTab(tabId) {
   document.getElementById('view-main').style.display = (tabId === 'main') ? 'grid' : 'none';
   document.getElementById('view-heatmap').style.display = (tabId === 'heatmap') ? 'block' : 'none';
@@ -358,11 +355,9 @@ function switchTab(tabId) {
   document.getElementById('tab-heatmap').classList.toggle('active', tabId === 'heatmap');
   document.getElementById('tab-debris').classList.toggle('active', tabId === 'debris');
 
-  // Grafikleri ve 3D ekranları yeniden boyutlandır
   window.dispatchEvent(new Event('resize'));
 }
 
-// ── MEVCUT VERİLER ──
 const SATS = [
   {isim:'Türksat 4A',norad:39522,tip:'GEO',irtifa:35786,renk:0x60aaff,renkHex:'#60aaff',
    tle2:'2 39522   0.0600  88.2300 0001234 265.1234 244.8766  1.00270741 37024'},
@@ -397,7 +392,6 @@ let ALERTS = [
   {tier:'YELLOW', sat:'İMECE',     debris:42890,dist:2.78, vel:9.1, ml:0.02,tca_h:51.4,pc:9.2e-7},
 ];
 
-// ── SAAT ──
 function updateClock(){
   const s=new Date().toISOString().replace('T',' ').substring(0,19);
   document.getElementById('clock').textContent=s.substring(11)+' UTC';
@@ -405,9 +399,6 @@ function updateClock(){
 updateClock();setInterval(updateClock,1000);
 
 
-// ==========================================
-// MOTOR 1: ANA EKRAN
-// ==========================================
 (function initGlobe(){
   const canvas=document.getElementById('globe-canvas');
   const cont=canvas.parentElement;
@@ -543,7 +534,6 @@ updateClock();setInterval(updateClock,1000);
   const overlay=document.getElementById('globe-overlay');
   let fr=0;
 
-  // Hızlandırılmış Simülasyon Zamanı
   let simMinutes = new Date().getTime() / 60000; 
   let timeMultiplier = 300; 
 
@@ -615,10 +605,7 @@ updateClock();setInterval(updateClock,1000);
     }
   });
 })();
-
-// ==========================================
-// MOTOR 2: ISI HARİTASI (GERİ GELDİ)
-// ==========================================
+  
 (function initHeatmap3D() {
     const canvas = document.getElementById('heatmap-canvas');
     const w = window.innerWidth;
@@ -694,9 +681,6 @@ updateClock();setInterval(updateClock,1000);
 })();
 
 
-// ==========================================
-// MOTOR 3: ENKAZ BULUTU (KESSLER - RASYONEL)
-// ==========================================
 (function initDebrisCloud() {
   const canvas = document.getElementById('debris-canvas');
   const w = window.innerWidth;
@@ -720,16 +704,13 @@ updateClock();setInterval(updateClock,1000);
   );
   scene.add(earth);
 
-  // Rasyonel Dağılım: Dünya'nın alt katmanından dış uzaya doğru azalan 22.830 çöp
   const N = 22830;
   const geo = new THREE.BufferGeometry();
   const pos = new Float32Array(N * 3);
   const col = new Float32Array(N * 3);
   const colorObj = new THREE.Color();
 
-  for(let i=0; i<N; i++){
-    // Math.pow(x, 4) formülü, noktaların %80'inin merkeze (Dünya'ya) yığılmasını,
-    // kalan %20'nin ise dışarıya doğru seyrelerek uzanmasını sağlar.
+  for(let i=0; i<N; i++){,
     const r = 1.01 + Math.pow(Math.random(), 4) * 6.2;
     
     const th = Math.random() * Math.PI * 2;
@@ -752,7 +733,6 @@ updateClock();setInterval(updateClock,1000);
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
   
-  // Çöpler ufak toz tanesi gibi (size: 0.002)
   const mat = new THREE.PointsMaterial({size: 0.002, vertexColors: true, transparent: true, opacity: 0.5});
   const debrisPoints = new THREE.Points(geo, mat);
   scene.add(debrisPoints);
@@ -776,7 +756,6 @@ updateClock();setInterval(updateClock,1000);
   });
 })();
 
-// ── ORİJİNAL DİĞER LİSTELER VE GRAFİKLER (DOKUNULMADI) ──
 function buildSatList(){
   document.getElementById('sat-list').innerHTML=SATS.map(sat=>{
     const al=ALERTS.filter(a=>a.sat===sat.isim).sort((a,b)=>({RED:0,ORANGE:1,YELLOW:2,GREEN:3}[a.tier]-{RED:0,ORANGE:1,YELLOW:2,GREEN:3}[b.tier]))[0];
