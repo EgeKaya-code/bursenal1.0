@@ -1,11 +1,13 @@
 """
 KİŞİ 2 — NORAD 30827 → 53934 (5848 obje)
-Space-Track: ***REMOVED***
+Space-Track credentials: SPACETRACK_USER / SPACETRACK_PASS environment variables
 """
 import requests, json, time, os
 
-USER = "***REMOVED***"
-PASS = "***REMOVED***"
+USER = os.environ.get("SPACETRACK_USER")
+PASS = os.environ.get("SPACETRACK_PASS")
+if not USER or not PASS:
+    raise SystemExit("Set SPACETRACK_USER and SPACETRACK_PASS environment variables first.")
 PART = 2
 
 my_ids = list(range(30827, 53935))

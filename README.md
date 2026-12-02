@@ -2,11 +2,28 @@
 
 Turkish satellite conjunction risk detection using SGP4 orbit propagation and Chan-series collision probability.
 
-[![Tests](https://github.com/Umutcagn/space-debris-tracking-system/actions/workflows/tests.yml/badge.svg)](https://github.com/Umutcagn/space-debris-tracking-system/actions/workflows/tests.yml)
+[![Tests](https://github.com/EgeKaya-code/bursenal1.0/actions/workflows/tests.yml/badge.svg)](https://github.com/EgeKaya-code/bursenal1.0/actions/workflows/tests.yml)
 
-**Demo arayüzü:** https://umutcagn.github.io/space-debris-tracking-system/ (statik örnek uyarılar gösterir; Python pipeline'ına bağlı değildir)
+**Live demo (UI):** https://umutcagn.github.io/space-debris-tracking-system/ — shows static sample alerts; it is not wired to the Python pipeline.
 
-> Hackathon project — detects potential collisions between Turkish satellites and space debris using real orbital data from NASA/US Space Force.
+> Hackathon team project — detects potential collisions between Turkish satellites and space debris using real orbital data from NASA/US Space Force.
+
+---
+
+## Team & My Contribution
+
+This is a team project. This repository combines the team's pipeline with my own dashboard work.
+
+**My part (Ege Kaya):** I designed and built the entire web interface and visualization layer:
+- 3D orbit view of Turkish satellites and debris (Three.js, with bloom post-processing)
+- Alert dashboard with GREEN / YELLOW / ORANGE / RED tiers, conjunction tables and Chart.js charts
+- Risk heatmap and debris-catalog views (tabbed layout)
+
+My original single-file version is kept as [`dashboard-v1.html`](dashboard-v1.html) with its full commit history. The root `index.html` + `app.js` are the same dashboard, later split into separate files and reorganized in the team repo.
+
+**Teammates:**
+- **Umutcan Kırımlı** ([@Umutcagn](https://github.com/Umutcagn)) — cleaned-up pipeline, full Chan-series Pc, test suite and CI. Source: [Umutcagn/space-debris-tracking-system](https://github.com/Umutcagn/space-debris-tracking-system) (MIT). His commits are preserved in this repository's history.
+- **Kağan** ([@NegevvDev](https://github.com/NegevvDev)) — original hackathon pipeline: [NegevvDev/bursenal](https://github.com/NegevvDev/bursenal)
 
 ---
 
@@ -64,7 +81,7 @@ pip install -r requirements.txt
 ```
 
 ### 2. (Optional) Add Space-Track credentials
-Create `agents/tle-ingestion-agent/data/imports/credentials.env`:
+Create `agents/tle-ingestion-agent/data/imports/credentials.env` (never commit this file):
 ```
 SPACETRACK_USER=your_email@example.com
 SPACETRACK_PASS=your_password
@@ -156,8 +173,8 @@ Mount a shared Google Drive folder so all notebooks read/write to the same locat
 from google.colab import drive
 drive.mount('/content/drive')
 import os, subprocess
-subprocess.run(['git', 'clone', 'https://github.com/YOUR_USERNAME/bursenal.git'])
-os.chdir('bursenal')
+subprocess.run(['git', 'clone', 'https://github.com/EgeKaya-code/bursenal1.0.git'])
+os.chdir('bursenal1.0')
 ```
 
 ---
@@ -165,7 +182,7 @@ os.chdir('bursenal')
 ## Project Structure
 
 ```
-space-debris-tracking-system/
+bursenal1.0/
 ├── agents/
 │   ├── tle-ingestion-agent/        # TLE data fetching & validation
 │   ├── orbit-propagation-agent/    # SGP4 propagation & screening
@@ -178,9 +195,10 @@ space-debris-tracking-system/
 │   ├── ORBITAL_MECHANICS_REFERENCE.md
 │   └── DEBRIS_CATALOG_GUIDE.md     # CelesTrak & Space-Track guide
 │
-├── scripts/                        # Historical CDM fetch & processing
+├── scripts/                        # Historical CDM fetch & processing (reads SPACETRACK_USER / SPACETRACK_PASS from env)
 ├── index.html                      # Interactive Collision Tracker UI (static sample alerts, not wired to the pipeline)
 ├── app.js                          # Web visualizer & telemetry engine
+├── dashboard-v1.html               # Original single-file dashboard (Ege Kaya)
 └── requirements.txt
 ```
 
